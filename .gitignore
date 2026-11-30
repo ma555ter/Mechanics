@@ -1,0 +1,7 @@
+*.o
+*.out
+core/euler_kernel
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
