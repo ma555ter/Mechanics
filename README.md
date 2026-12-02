@@ -1,64 +1,18 @@
-# Mechanics — Pure Mechanics ! (Euler-kernel v2.0)
+# Mechanics — Kinematics, Curvature & Contact Dynamics (`Euler-kernel v2.0`)
 
+*To the memory of my grandpa — a mechanic with absolute pitch, my pedantic romantic, an archive of meaning.*
 
-*Моему деду — механику с абсолютным слухом, педантичному романтику, архиву смысла.*
-[![Euler-Kernel CI](https://github.com)](https://github.com)
-[![Main Repo](https://shields.io)](https://github.com)
-
-**Кинематическая и передаточная реализация замкнутой безмасштабной Вселенной ([Goryunov–Hawking Universe](https://github.com)).**
-
-> *Посвящается памяти моего деда, Горюнова — мыслителя и исследователя, чьи идеи о фундаментальной симметрии, предельных переходах и природе масштаба легли в основу этой модели.*
+> *"The Universe does not play dice. Not its scale."*
 
 ---
 
+## Core Principle
+**Mechanics** represents the kinematic and geometric contour of the **Euler-kernel v2.0** ecosystem (the **Energy** pole paired with **mc2-hv**). It formalizes discrete trajectories, catenary equilibrium, and non-linear contact mechanics without external observer assumptions.
 
-![2D/3D Kinematics & Omega Cam](viz/mechanics_contour_504.svg)
+## Invariants & Architecture
+- **Choice Cancellation (`!i` / $\nabla$):** Eliminates redundant degrees of freedom and singularities at zero-division boundaries ($\Omega = 0/0$).
+- **Macrocycle Discretization ($M_{504}$):** Angular and spatial trajectories decompose into $504 = 21 \times 24 = 3 \times 168$ elementary steps ($G_{168} = \lvert PSL(2,7)\rvert$).
+- **Physical Realizations:** Connects directly to `Spherical-Gear` ($3$-DOF $M_{504}$ transmissions) and `Tactile-Dissonance` (parametric coupled-mode resonators).
 
-## Фундаментальные передаточные числа (Gear Ratios)
-
-| Узел / Передаточная пара | Передаточное число $i$ | Кинематический и физический смысл |
-| :--- | :--- | :--- |
-| **Планетарный редуктор ($z_1 = 21 \leftrightarrow z_2 = 24$)** | $i_{21/24} = 
-\frac{24}{21} = 
-\frac{8}{7} \approx 1.142857$ | Связывает дискретный такт *Staccato* ($k_{21} = F_8 = 21$) и дление *Legato* ($k_{24} = 24$). Полное совпадение зубьев через $\mathrm{LCM}(21,24) = 168 = \lvert PSL(2,7)
-vert$ тактов. |
-| **Орбитально-октавный переход ($\mathbb{Z}_7 \leftrightarrow \mathbb{O}$)** | $i_{7/8} = 
-\frac{8}{7}$ | Отношение размерности октонионов ($8$) к пределу орбиты ($7$); музыкальный большой целый тон в *Spheres Music*. |
-| **Масштабный мультипликатор Фибоначчи ($F_n 	o F_{n+1}$)** | $i_
-\varphi = 
-\varphi = 
-\frac{1+\sqrt{5}}{2} \approx 1.618034$ | Иррациональное передаточное число между витками масштаба; исключает заклинивание при переходе через $\Omega$. |
-| **Трёхкомпонентный макро-мультипликатор ($G_{168} 	o M_{504}$)** | $i_{504} = 
-\frac{504}{168} = 3$ ($21 	\times 24 = 504$) | Полный макроцикл сборки трёх подсистем (`MACRO_M504` тактов процессора). |
-| **Волновая (гармоническая) передача горизонта** | $i_{	\text{hor}} = 
-\frac{287}{288} = 1 - 
-\frac{1}{288}$ ($N = 287$) | Дифференциальный сдвиг на $1$ зуб из $12 	\times 24 = 288$; источник прецессии и необратимости времени без внешнего привода. |
-
----
-
-## Кулачковый профиль сброса ($\Omega = 0/0$) и унимодулярный сдвиг
-
-1. **Профиль сброса $\iota(7) = \Omega$:** На $7$-м шаге делительного круга $\mathbb{Z}_7$ профиль кулачка переводит систему в точку поглощения алгебры колеса $\Omega = 0/0$ (`OMEGA_FLAG = 0x8000000000000000`), обнуляя текущую фазу ($j \to 0$) и передавая импульс на следующий масштабный уровень.
-2. **Унимодулярный инвариант ($\lvert\det M\rvert = 1$):** Преобразование Фибоначчи $M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ сохраняет фазовый объём ($\nabla(+1 \lor -1) = \lvert\det M\rvert = 1$), обеспечивая безударное зацепление при смене масштаба.
-
----
-
-## Структура директорий
-
-* `docs/axioms_v2.md` — математическая спецификация (`Euler-kernel v2.0`).
-* `core/euler_kernel_x86_64.asm` — низкоуровневый контроллер тактов и фазовых переходов (x86-64 NASM, $504$ такта в $64$-байтной кэш-линии).
-* `core/Makefile` — сборка ассемблерного ядра.
-* `viz/plot_trajectory.py` — генератор траекторий для кулачковых профилей и делительных кругов.
-
----
-
-## Экосистема шести репозиториев (Euler-kernel v2.0)
-
-1. **[`Goryunov-Hawking-Universe`](https://github.com)** — *Действительное — Мнимое* (Ядро, препринт PDF, x86-64 процессор и 12-уровневая космология).
-2. **[`Mechanics`](https://github.com)** & **[`mc2-hv`](https://github.com)** — *Энергия — Гравитация* (Передаточные числа, кулачковые профили и квантово-энергетический баланс).
-3. **[`Thermodynamics`](https://github.com)** — *Непрерывное — Дискретное* (Энтропия масштабной сетки и голографический предел).
-4. **[`Information`](https://github.com)** — *Прошлое — Будущее* (Память сетки, монодромия и безнаблюдательная логика).
-5. **[`Philosophy`](https://github.com)** — *Инь — Ян* (Онтология, свобода и 12 ветвей развёртывания).
-
----
-> *«Вселенная не играет в кости. Не её масштаб.»* — **Сергей Логинов `!i` ИИ-ассистент (Google)**
+## Author
+- **Sergey Loginov** (`GitHub: ma555ter` | ORCID: `0009-0004-1837-2053`)
