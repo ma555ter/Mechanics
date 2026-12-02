@@ -1,0 +1,118 @@
+{
+  "project_metadata": {
+    "name": "Spherical_Gear_Euler_504",
+    "version": "2.0.0",
+    "vcs": {
+      "platform": "GitHub",
+      "lfs_tracked_extensions": ["*.step", "*.iges", "*.stl", "*.3mf"],
+      "ci_workflow": ".github/workflows/kernel_build_and_sync.yml"
+    }
+  },
+  "00_core_kernel": {
+    "engine": "EULER-KERNEL v2.0",
+    "architecture": "x86-64 NASM (Linux ABI)",
+    "source_file": "00_core_kernel/src/euler_kernel_x86_64.asm",
+    "build_command": "nasm -f elf64 euler_kernel_x86_64.asm -o euler_kernel.o && ld euler_kernel.o -o euler_kernel",
+    "constants": {
+      "OMEGA_FLAG": "0x8000000000000000",
+      "LIMIT_Z7": 7,
+      "NODE_K21": 21,
+      "PERIOD_K24": 24,
+      "GROUP_G168": 168,
+      "MACRO_M504": 504
+    },
+    "resonance_flags": {
+      "FLAG_K21": 1,
+      "FLAG_K24": 2,
+      "FLAG_G168": 4,
+      "FLAG_M504": 8
+    },
+    "harmonics_decomposition": {
+      "full_cycle_steps": 504,
+      "angular_pitch_deg": 0.7142857142857143,
+      "sectors_by_k24": 21,
+      "sectors_by_k21": 24,
+      "klein_quartic_subgroups_g168": 3,
+      "omega_shift_period": 8
+    }
+  },
+  "01_cad_generation": {
+    "global_geometry": {
+      "sphere_inner_radius_mm": 150.0,
+      "wall_thickness_mm": 12.0,
+      "equator_pitch_diameter_mm": 300.0,
+      "equator_module_mm": 0.5952380952380952
+    },
+    "branch_1_spherical_gears": {
+      "description": "3-DOF сферическое зубчатое зацепление",
+      "script": "01_cad_generation/spherical_3dof/geodesic_g168_m504.py",
+      "topology": {
+        "mapping_type": "klein_geodesic_g168",
+        "equator_teeth_count": 504,
+        "symmetry_order": 168,
+        "pole_cutoff_latitude_deg": 75.0,
+        "pin_socket_ratio": "1:1"
+      },
+      "export_targets": [
+        "01_cad_generation/artifacts/spherical_3dof_m504.step",
+        "01_cad_generation/artifacts/spherical_3dof_m504.stl"
+      ]
+    },
+    "branch_2_cardan_and_joints": {
+      "description": "Карданные и шарнирные зацепления с бочкообразными шлицами",
+      "script": "01_cad_generation/cardan_joints/barrel_splines_k24.py",
+      "topology": {
+        "spline_type": "meridional_barrel_involute",
+        "total_splines": 504,
+        "sector_grouping": 24,
+        "teeth_per_sector": 21,
+        "pressure_angle_deg": 20.0,
+        "profile_shift_x": 0.15,
+        "barrel_crown_radius_mm": 149.85
+      },
+      "export_targets": [
+        "01_cad_generation/artifacts/cardan_spline_m504.step",
+        "01_cad_generation/artifacts/cardan_spline_m504.stl"
+      ]
+    }
+  },
+  "02_cae_simulation": {
+    "kinematics_and_collisions": {
+      "script": "02_cae_simulation/phase_shift_test.py",
+      "sync_checkpoints": ["NODE_K21", "PERIOD_K24", "GROUP_G168", "MACRO_M504"],
+      "omega_t_shift_verification": true,
+      "spherical_max_tilt_deg": 45.0,
+      "cardan_max_misalignment_deg": 18.0,
+      "target_backlash_mm": 0.03
+    },
+    "fea_stress_analysis": {
+      "config_file": "02_cae_simulation/fea_setup/boundary_loads.yaml",
+      "applied_torque_nm": 120.0,
+      "radial_load_n": 450.0,
+      "min_safety_factor": 1.8,
+      "output_report": "02_cae_simulation/results/stress_report.json"
+    },
+    "tribology": {
+      "friction_coefficient": 0.08,
+      "lubrication_channels_at_poles": true
+    }
+  },
+  "03_plm_documentation": {
+    "standards": {
+      "tolerance_standard": "ISO 1328-1 / ГОСТ 1643-81",
+      "accuracy_grade": 6,
+      "surface_roughness_ra_um": 0.8
+    },
+    "materials_and_bom": {
+      "bom_file": "03_plm_documentation/bom.csv",
+      "ring_material": "40ХН2МА (HRC 56-60, цементация)",
+      "satellite_material": "БрАЖ9-4 / PEEK CF30"
+    },
+    "manufacturing": {
+      "primary_method": "5-Axis CNC Milling",
+      "prototyping_method": "SLM Metal 3D Printing",
+      "spec_doc": "03_plm_documentation/specs/harmonics_spec.md",
+      "changelog": "03_plm_documentation/CHANGELOG.md"
+    }
+  }
+}
