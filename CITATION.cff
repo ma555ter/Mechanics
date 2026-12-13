@@ -5,7 +5,7 @@ version: 2.0.0
 doi: 10.5281/zenodo.25024807
 date-released: 2026-12-10
 url: "https://github.com/ma555ter/Spherical-Gear"
-repository-code: "https://github.com{repo}"
+repository-code: "https://github.com/ma555ter/Spherical-Gear"
 license: MIT
 authors:
   - alias: "ma555ter"
