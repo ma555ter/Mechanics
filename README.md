@@ -10,6 +10,13 @@
 
 ---
 
+## Kinematic & Conceptual Bridge (`Mechanics` × `Spherical-Gear`)
+
+- **Discrete Determinism:** Both repositories eliminate branching—in silicon (`branchless` x86-64 NASM) and in hardware (positive-drive cams and geodesic splines).
+- **Scale & Factor 3 ($M_{504} = 3 \times 168$):** `Mechanics` implements the local 3-step finite state machine (`cell_i`, `turns_to_close = 3`) with `!i` phase inversion at origin `0` ("Pyramid"). `Spherical-Gear` scales this logic into a continuous 3-DOF geodesic manifold ($G_{168}$) and high-torque ($120\text{ N}\cdot\text{m}$) barrel spline ($K_{24}$).
+- **A/D → Core → D/A Pipeline:** The `cell_i` step integrator accumulates discrete `mod_4` strokes (`0, 6, 3 mm`) into calibrated `12 mm` mechanical impulses that index the $M_{504}$ phase state without backlash.
+
+
 ## Unified Ecosystem Map
 1. **`Euler-kernel`** (`v1.0.0` | DOI: `10.5281/zenodo.24680285`): Formal Lean 4 verification, wheel algebra $\mathcal{W}$ ($\Omega = 0/0$), and choice-cancellation operator `!i`.
 2. **`Goryunov-Hawking-Universe`** (`v2.2.4` | DOI: `10.5281/zenodo.24691419`): Macrocycle $M_{504} = 21 \times 24 = 3 \times 168$, $PSL(2,7)$ symmetry, and physical invariants.
