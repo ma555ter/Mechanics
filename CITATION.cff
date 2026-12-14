@@ -1,20 +1,21 @@
 cff-version: 1.2.0
-message: "If you use Mechanics (Euler-kernel v2.0) in your research, please cite it using these metadata."
-title: "Mechanics (liquid !i puzzle): Kinematics, Curvature & Contact Dynamics"
-version: 1.0.0
-doi: 10.5281/zenodo.25024401
-date-released: 2026-12-10
-url: "https://https://github.com"
-repository-code: "https://github.com{repo}"
+message: "If you use this software or mechanical CAD/CAE models, please cite it as below."
+title: "Spherical_Gear_Euler_504: 3-DOF Klein-Geodesic (G168), Barrel-Spline (M504) & Cell-i Mechanical Solver"
+version: 2.1.0
+date-released: 2026-12-14
 license: MIT
+repository-code: "https://github.com"
+url: "https://euler-kernel.com"
 authors:
-  - alias: "ma555ter"
-    name: "Sergey Loginov"
-    orcid: "https://orcid.org/0009-0004-1837-2053"
+  - family-names: "Loginov"
+    given-names: "Sergey"
+    orcid: "https://orcid.org"
 keywords:
-  - kinematics
-  - contact-dynamics
-  - catenary-equilibrium
-  - m504-macrocycle
-  - psl2-7
-  - euler-kernel
+  - spherical-gear
+  - geodesic-transmission
+  - barrel-spline
+  - M504
+  - G168
+  - finite-state-machine
+  - mechanical-computer
+  - branchless-assembly
