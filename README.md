@@ -22,6 +22,11 @@
 - `01_cad_generation/` — Parametric STL generators for 3-DOF Klein-geodesic spherical gears (`geodesic_g168_m504.py`) and 24x21 barrel-crowned cardan splines (`barrel_splines_k24.py`).
 - `02_cae_simulation/` — Phase-shift kinematics and FEA safety-factor verification (`phase_shift_test.py`).
 - `03_plm_documentation/` — ISO 1328-1 Grade 6 BOM (`bom.csv`) for 5-axis CNC milling and SLM metal printing.
+- `00_core_kernel/` — Branchless x86-64 NASM kernel & 3-step `cell_i` solver (`cell_i_step_solver.asm`).
+- `01_cad_generation/` — Parametric STL generators for M504 transmissions & `cell_i` cam-integrator (`cell_i_cam_integrator.py`).
+- `02_cae_simulation/` — Phase-shift & 8-cell cascade torque verification (`cell_i_cascade_kinematics.py`).
+- `03_plm_documentation/` — DIN/ISO BOM tables (`bom_cell_i_cascade.csv`).
+
 
 ## Author
 - **Sergey Loginov** (`GitHub: ma555ter` | ORCID: `0009-0004-1837-2053`)
